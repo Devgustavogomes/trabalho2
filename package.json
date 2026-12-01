@@ -1,0 +1,19 @@
+{
+  "name": "sistema-clinica-vet",
+  "version": "1.0.0",
+  "description": "Sistema de agendamento de consultas veterinarias - Projeto e Arquitetura de Sistemas",
+  "type": "module",
+  "main": "start-all.ts",
+  "scripts": {
+    "start": "node start-all.ts",
+    "start:appointments": "node backend/appointment-service/src/server.ts",
+    "start:audit": "node backend/audit-service/src/server.ts",
+    "start:frontend": "node frontend/server.ts"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  }
+}

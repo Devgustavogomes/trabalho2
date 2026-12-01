@@ -1,0 +1,11 @@
+{
+  "logs": [
+    {
+      "id": "l1a2b3c4",
+      "entity": "Appointment",
+      "action": "created",
+      "description": "Appointment (Vaccination) for Mia with Dra. Camila Rocha",
+      "timestamp": "2026-09-12T10:15:00.000Z"
+    }
+  ]
+}

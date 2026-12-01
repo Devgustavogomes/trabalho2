@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinica Vet - Agendamento de Consultas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <h1>Clinica Vet</h1>
+        <p class="subtitulo">Sistema de Agendamento de Consultas Veterinarias</p>
+      </div>
+      <nav class="abas" aria-label="Modulos do sistema">
+        <button class="aba ativa" data-aba="appointments">Consultas</button>
+        <button class="aba" data-aba="logs">Historico</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-box" class="alerta oculto" role="alert"></div>
+
+    <section id="sec-appointments" class="painel ativa">
+      <div class="cabecalho-painel">
+        <h2>Cadastro de Consultas</h2>
+        <div class="acoes-barra">
+          <input type="search" id="search-appointments" placeholder="Buscar por pet, tutor, veterinario ou status...">
+          <button class="btn primario" id="btn-new-appointment">Nova Consulta</button>
+        </div>
+      </div>
+
+      <form id="appointment-form" class="formulario oculto">
+        <input type="hidden" id="appointment-id">
+        <div class="grade-form">
+          <label>
+            Nome do Pet *
+            <input type="text" id="pet-name" required>
+          </label>
+          <label>
+            Nome do Tutor *
+            <input type="text" id="owner-name" required>
+          </label>
+          <label>
+            Veterinario *
+            <input type="text" id="veterinarian" required>
+          </label>
+          <label>
+            Data e Hora *
+            <input type="datetime-local" id="date-time" required>
+          </label>
+          <label>
+            Tipo de Atendimento
+            <select id="appointment-type">
+              <option value="Routine">Rotina (100%)</option>
+              <option value="Emergency">Emergencia (+50%)</option>
+              <option value="Vaccination">Vacinacao (-20%)</option>
+              <option value="FollowUp">Retorno (Isento)</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="appointment-status">
+              <option value="Scheduled">Agendada</option>
+              <option value="InProgress">Em andamento</option>
+              <option value="Completed">Concluida</option>
+              <option value="Cancelled">Cancelada</option>
+            </select>
+          </label>
+          <label>
+            Valor Base (R$) *
+            <input type="number" id="base-price" min="0" step="0.01" value="150" required>
+          </label>
+          <label class="campo-largo">
+            Observacoes
+            <input type="text" id="notes">
+          </label>
+        </div>
+        <div class="acoes-form">
+          <button type="submit" class="btn primario">Salvar</button>
+          <button type="button" class="btn secundario" id="cancel-appointment">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Pet</th>
+              <th>Tutor</th>
+              <th>Veterinario</th>
+              <th>Tipo</th>
+              <th>Status</th>
+              <th>Valor Final</th>
+              <th class="col-acoes">Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-logs" class="painel">
+      <div class="cabecalho-painel">
+        <h2>Historico de Operacoes</h2>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Entidade</th>
+              <th>Acao</th>
+              <th>Descricao</th>
+            </tr>
+          </thead>
+          <tbody id="logs-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

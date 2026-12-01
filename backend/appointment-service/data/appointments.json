@@ -1,0 +1,30 @@
+{
+  "appointments": [
+    {
+      "id": "c1a2b3c4",
+      "petName": "Thor",
+      "ownerName": "Mariana Silva",
+      "veterinarian": "Dr. Rafael Mendes",
+      "dateTime": "2026-09-22T09:30",
+      "type": "Routine",
+      "status": "Scheduled",
+      "basePrice": 150,
+      "finalPrice": 150,
+      "notes": "Check-up anual e avaliacao geral.",
+      "createdAt": "2026-09-12T09:00:00.000Z"
+    },
+    {
+      "id": "c2b3c4d5",
+      "petName": "Mia",
+      "ownerName": "Carlos Eduardo Lima",
+      "veterinarian": "Dra. Camila Rocha",
+      "dateTime": "2026-09-22T11:00",
+      "type": "Vaccination",
+      "status": "Completed",
+      "basePrice": 120,
+      "finalPrice": 96,
+      "notes": "Aplicacao da vacina V4.",
+      "createdAt": "2026-09-12T10:15:00.000Z"
+    }
+  ]
+}
