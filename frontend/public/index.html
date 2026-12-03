@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinica Vet - Agendamento de Consultas</title>
+  <title>Clínica Vet - Agendamento de Consultas</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topo">
     <div class="topo-conteudo">
       <div>
-        <h1>Clinica Vet</h1>
-        <p class="subtitulo">Sistema de Agendamento de Consultas Veterinarias</p>
+        <h1>Clínica Vet</h1>
+        <p class="subtitulo">Sistema de Agendamento de Consultas Veterinárias</p>
       </div>
-      <nav class="abas" aria-label="Modulos do sistema">
+      <nav class="abas" aria-label="Módulos do sistema">
         <button class="aba ativa" data-aba="appointments">Consultas</button>
-        <button class="aba" data-aba="logs">Historico</button>
+        <button class="aba" data-aba="logs">Histórico</button>
       </nav>
     </div>
   </header>
@@ -27,7 +27,7 @@
       <div class="cabecalho-painel">
         <h2>Cadastro de Consultas</h2>
         <div class="acoes-barra">
-          <input type="search" id="search-appointments" placeholder="Buscar por pet, tutor, veterinario ou status...">
+          <input type="search" id="search-appointments" placeholder="Buscar por pet, tutor, veterinário ou status...">
           <button class="btn primario" id="btn-new-appointment">Nova Consulta</button>
         </div>
       </div>
@@ -44,7 +44,7 @@
             <input type="text" id="owner-name" required>
           </label>
           <label>
-            Veterinario *
+            Veterinário *
             <input type="text" id="veterinarian" required>
           </label>
           <label>
@@ -55,8 +55,8 @@
             Tipo de Atendimento
             <select id="appointment-type">
               <option value="Routine">Rotina (100%)</option>
-              <option value="Emergency">Emergencia (+50%)</option>
-              <option value="Vaccination">Vacinacao (-20%)</option>
+              <option value="Emergency">Emergência (+50%)</option>
+              <option value="Vaccination">Vacinação (-20%)</option>
               <option value="FollowUp">Retorno (Isento)</option>
             </select>
           </label>
@@ -65,7 +65,7 @@
             <select id="appointment-status">
               <option value="Scheduled">Agendada</option>
               <option value="InProgress">Em andamento</option>
-              <option value="Completed">Concluida</option>
+              <option value="Completed">Concluída</option>
               <option value="Cancelled">Cancelada</option>
             </select>
           </label>
@@ -74,7 +74,7 @@
             <input type="number" id="base-price" min="0" step="0.01" value="150" required>
           </label>
           <label class="campo-largo">
-            Observacoes
+            Observações
             <input type="text" id="notes">
           </label>
         </div>
@@ -91,11 +91,11 @@
               <th>Data/Hora</th>
               <th>Pet</th>
               <th>Tutor</th>
-              <th>Veterinario</th>
+              <th>Veterinário</th>
               <th>Tipo</th>
               <th>Status</th>
               <th>Valor Final</th>
-              <th class="col-acoes">Acoes</th>
+              <th class="col-acoes">Ações</th>
             </tr>
           </thead>
           <tbody id="appointments-table"></tbody>
@@ -105,7 +105,7 @@
 
     <section id="sec-logs" class="painel">
       <div class="cabecalho-painel">
-        <h2>Historico de Operacoes</h2>
+        <h2>Histórico de Operações</h2>
       </div>
       <div class="tabela-wrap">
         <table>
@@ -113,8 +113,8 @@
             <tr>
               <th>Data/Hora</th>
               <th>Entidade</th>
-              <th>Acao</th>
-              <th>Descricao</th>
+              <th>Ação</th>
+              <th>Descrição</th>
             </tr>
           </thead>
           <tbody id="logs-table"></tbody>

@@ -6,15 +6,15 @@ const state = {
 
 const TYPE_LABELS = {
   Routine: 'Rotina',
-  Emergency: 'Emergencia',
-  Vaccination: 'Vacinacao',
+  Emergency: 'Emergência',
+  Vaccination: 'Vacinação',
   FollowUp: 'Retorno'
 };
 
 const STATUS_LABELS = {
   Scheduled: 'Agendada',
   InProgress: 'Em andamento',
-  Completed: 'Concluida',
+  Completed: 'Concluída',
   Cancelled: 'Cancelada'
 };
 
@@ -108,7 +108,7 @@ async function loadLogs() {
   const tbody = document.getElementById('logs-table');
 
   if (logs.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="vazio">Nenhuma operacao registrada.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="vazio">Nenhuma operação registrada.</td></tr>';
     return;
   }
 
@@ -184,7 +184,7 @@ window.deleteAppointment = async (id) => {
   if (!confirm('Deseja realmente excluir esta consulta?')) return;
   try {
     await request(`${APPOINTMENT_API_URL}/${id}`, { method: 'DELETE' });
-    showAlert('Consulta excluida com sucesso.');
+    showAlert('Consulta excluída com sucesso.');
     await loadAppointments();
   } catch (error) {
     showAlert(error.message, 'erro');
