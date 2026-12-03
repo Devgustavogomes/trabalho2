@@ -35,3 +35,9 @@ npm run start:appointments
 npm run start:audit
 npm run start:frontend
 ```
+
+## Como Executar com Docker
+
+```bash
+docker compose up --build
+```

@@ -1,0 +1,40 @@
+services:
+  audit-service:
+    build:
+      context: .
+      dockerfile: backend/audit-service/Dockerfile
+    container_name: clinica-vet-audit
+    ports:
+      - "3002:3002"
+    environment:
+      - AUDIT_PORT=3002
+    volumes:
+      - ./backend/audit-service/data:/app/data
+
+  appointment-service:
+    build:
+      context: .
+      dockerfile: backend/appointment-service/Dockerfile
+    container_name: clinica-vet-appointments
+    ports:
+      - "3001:3001"
+    environment:
+      - APPOINTMENT_PORT=3001
+      - AUDIT_SERVICE_URL=http://audit-service:3002
+    depends_on:
+      - audit-service
+    volumes:
+      - ./backend/appointment-service/data:/app/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: clinica-vet-frontend
+    ports:
+      - "3003:3000"
+    environment:
+      - FRONTEND_PORT=3000
+    depends_on:
+      - appointment-service
+      - audit-service
